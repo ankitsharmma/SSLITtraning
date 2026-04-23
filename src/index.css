@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300..700;1,300..700&display=swap');
+@import "aos/dist/aos.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ Goro-inspired coaching UI (smooth, airy) + SSL content ============ */
+
+@layer base {
+  :root {
+    /* Full stacks — SiteAppearanceApply overwrites via inline style when CMS fonts are set */
+    --font-heading-stack: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    --font-body-stack: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+    --navy: 222 38% 14%;
+    --slate: 220 22% 28%;
+    --electric: 168 55% 40%;
+    --cyan: 175 55% 42%;
+    --orange: 28 92% 54%;
+    --light: 42 40% 98%;
+
+    --background: 42 38% 97%;
+    --foreground: 222 35% 16%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 35% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 35% 16%;
+
+    /* Coaching teal — Goro-style calm, professional */
+    --primary: 168 52% 36%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 32% 14%;
+    --secondary-foreground: 42 35% 96%;
+
+    --muted: 40 28% 93%;
+    --muted-foreground: 220 14% 38%;
+
+    --accent: 28 92% 54%;
+    --accent-foreground: 222 40% 12%;
+
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 38 22% 88%;
+    --input: 38 22% 90%;
+    --ring: 168 52% 36%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 35% 16%;
+    --sidebar-primary: 168 52% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 28% 94%;
+    --sidebar-accent-foreground: 222 35% 16%;
+    --sidebar-border: 38 22% 88%;
+    --sidebar-ring: 168 52% 36%;
+  }
+
+  .dark {
+    --background: 222 38% 7%;
+    --foreground: 42 30% 96%;
+
+    --card: 222 32% 11%;
+    --card-foreground: 42 30% 96%;
+
+    --popover: 222 30% 12%;
+    --popover-foreground: 42 30% 96%;
+
+    --primary: 168 48% 48%;
+    --primary-foreground: 222 40% 8%;
+
+    --secondary: 222 28% 16%;
+    --secondary-foreground: 42 30% 96%;
+
+    --muted: 222 24% 15%;
+    --muted-foreground: 220 12% 65%;
+
+    --accent: 30 92% 58%;
+    --accent-foreground: 222 40% 8%;
+
+    --destructive: 0 62% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 22% 18%;
+    --input: 222 22% 18%;
+    --ring: 168 48% 48%;
+
+    --sidebar-background: 222 35% 8%;
+    --sidebar-foreground: 42 30% 96%;
+    --sidebar-primary: 168 48% 48%;
+    --sidebar-primary-foreground: 222 40% 8%;
+    --sidebar-accent: 222 26% 16%;
+    --sidebar-accent-foreground: 42 30% 96%;
+    --sidebar-border: 222 22% 18%;
+    --sidebar-ring: 168 48% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .app-shell {
+    @apply min-h-screen flex flex-col;
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(ellipse 130% 90% at 50% -28%, hsl(var(--primary) / 0.09), transparent 58%),
+      radial-gradient(ellipse 70% 50% at 100% 5%, hsl(175 50% 70% / 0.12), transparent 48%),
+      radial-gradient(ellipse 55% 45% at 0% 88%, hsl(42 50% 85% / 0.45), transparent 52%);
+  }
+
+  .dark .app-shell {
+    background-image:
+      radial-gradient(ellipse 120% 80% at 50% -20%, hsl(var(--primary) / 0.14), transparent 55%),
+      radial-gradient(ellipse 60% 45% at 95% 8%, hsl(168 40% 35% / 0.15), transparent 44%),
+      radial-gradient(ellipse 50% 40% at 5% 92%, hsl(var(--primary) / 0.08), transparent 48%);
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+
+  .dark ::selection {
+    @apply bg-primary/30 text-foreground;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@layer components {
+  /* Section eyebrow — Goro-style small caps label */
+  .section-eyebrow {
+    @apply inline-block font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-primary mb-3;
+  }
+
+  .card-tech {
+    @apply bg-card rounded-3xl border border-border/60 shadow-sm shadow-black/[0.03] dark:shadow-black/30;
+    @apply transition-all duration-500 ease-out;
+    @apply motion-safe:hover:scale-[1.02] motion-safe:hover:-translate-y-1;
+    @apply hover:shadow-xl hover:shadow-primary/10 hover:border-primary/25 hover:ring-1 hover:ring-primary/10;
+  }
+
+  .heading-accent {
+    @apply relative inline-block after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-16 after:h-1 after:bg-primary after:rounded-full;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground font-sans font-semibold text-sm px-8 py-3.5 rounded-full;
+    @apply shadow-lg shadow-primary/20 transition-all duration-300 ease-out;
+    @apply motion-safe:hover:scale-[1.03] motion-safe:hover:shadow-xl motion-safe:hover:shadow-primary/30 motion-safe:hover:-translate-y-0.5;
+    @apply motion-safe:active:scale-[0.98] active:translate-y-0;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground font-sans font-semibold text-sm px-8 py-3.5 rounded-full;
+    @apply shadow-lg shadow-accent/25 transition-all duration-300 ease-out;
+    @apply motion-safe:hover:scale-[1.03] motion-safe:hover:shadow-xl motion-safe:hover:shadow-accent/30 motion-safe:hover:-translate-y-0.5;
+    @apply motion-safe:active:scale-[0.98] active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary font-sans font-semibold text-sm px-8 py-3 rounded-full bg-transparent;
+    @apply transition-all duration-300 ease-out;
+    @apply motion-safe:hover:scale-[1.02] motion-safe:hover:bg-primary motion-safe:hover:text-primary-foreground motion-safe:hover:-translate-y-0.5;
+    @apply motion-safe:active:scale-[0.98];
+  }
+
+  .course-card {
+    @apply bg-card rounded-3xl overflow-hidden border border-border/50 shadow-md shadow-black/[0.04];
+    @apply transition-all duration-500 ease-out cursor-pointer;
+    @apply motion-safe:hover:scale-[1.02] motion-safe:hover:-translate-y-2;
+    @apply hover:shadow-2xl hover:shadow-primary/15 hover:border-primary/30 hover:ring-2 hover:ring-primary/10;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-20 lg:py-28 px-4 sm:px-6 md:px-10 lg:px-16;
+  }
+
+  .reveal {
+    @apply opacity-0 translate-y-6 transition-all duration-700 ease-out;
+  }
+
+  .reveal.visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  .input-field {
+    @apply w-full bg-card border border-border rounded-2xl px-4 py-3.5 text-sm font-sans text-foreground placeholder:text-muted-foreground;
+    @apply transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary focus:shadow-md focus:shadow-primary/10;
+  }
+
+  .badge-popular {
+    @apply absolute top-3 left-3 bg-accent text-accent-foreground text-xs font-sans font-semibold px-3 py-1 rounded-full;
+  }
+
+  .badge-new {
+    @apply absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-sans font-semibold px-3 py-1 rounded-full;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-[hsl(175_48%_38%)] to-[hsl(200_45%_42%)];
+  }
+
+  .glass {
+    @apply bg-card/90 backdrop-blur-xl border border-border/50 shadow-sm rounded-3xl;
+  }
+
+  .dark .glass {
+    @apply bg-card/80 border-border/70;
+  }
+
+  .interactive-link {
+    @apply transition-all duration-300 ease-out hover:text-primary motion-safe:hover:translate-x-0.5;
+  }
+
+  /* Soft banded sections (Goro alternation) */
+  .goro-band-light {
+    @apply bg-[hsl(42_35%_96%)] dark:bg-muted/30;
+  }
+
+  .goro-band-white {
+    @apply bg-card;
+  }
+}

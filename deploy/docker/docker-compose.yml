@@ -1,0 +1,43 @@
+# Run from repository root:
+#   docker compose -f deploy/docker/docker-compose.yml --env-file backend/.env build
+#   docker compose -f deploy/docker/docker-compose.yml --env-file backend/.env up -d
+#
+# Create backend/.env on the server first (see DEPLOYMENT.md). FRONTEND_URL / API_PUBLIC_URL = your public https URL.
+
+services:
+  ccb-api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.backend
+    container_name: ccb-api
+    restart: unless-stopped
+    env_file:
+      - ../../backend/.env
+    volumes:
+      - ccb_uploads:/app/uploads
+    expose:
+      - "5000"
+    networks:
+      - ccb-net
+
+  ccb-web:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.nginx
+      args:
+        VITE_API_URL: ${VITE_API_URL:-}
+    container_name: ccb-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - ccb-api
+    networks:
+      - ccb-net
+
+volumes:
+  ccb_uploads:
+
+networks:
+  ccb-net:
+    driver: bridge

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        try {
+          var d = document.documentElement;
+          var t = localStorage.getItem("theme");
+          if (t === "dark") d.classList.add("dark");
+          else if (t === "light") d.classList.remove("dark");
+          else if (window.matchMedia("(prefers-color-scheme: dark)").matches) d.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <title>SSL Cloud IT Training</title>
+    <meta
+      name="description"
+      content="IT training and certification in web development, cloud, DevOps, cybersecurity, and data science. Live mentorship and hands-on projects."
+    />
+    <meta name="theme-color" content="#0f172a" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SSL Cloud IT Training" />
+    <meta
+      property="og:description"
+      content="IT training and certification in web development, cloud, DevOps, cybersecurity, and data science."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SSL Cloud IT Training" />
+    <meta
+      name="twitter:description"
+      content="IT training and certification in web development, cloud, DevOps, cybersecurity, and data science."
+    />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

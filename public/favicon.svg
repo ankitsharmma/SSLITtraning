@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="SSL Cloud">
+  <defs>
+    <linearGradient id="ssl-favicon-bg" x1="8%" y1="0%" x2="92%" y2="100%">
+      <stop offset="0%" stop-color="#1fa090"/>
+      <stop offset="55%" stop-color="#178a7d"/>
+      <stop offset="100%" stop-color="#126b61"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded tile; teal matches site primary -->
+  <rect width="32" height="32" rx="9" ry="9" fill="url(#ssl-favicon-bg)"/>
+  <!-- Wordmark: semibold geometric sans, tuned for 1632px tab size -->
+  <text
+    x="16"
+    y="20.5"
+    text-anchor="middle"
+    fill="#ffffff"
+    font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    font-size="11.5"
+    font-weight="800"
+    letter-spacing="-0.04em"
+  >SSL</text>
+</svg>

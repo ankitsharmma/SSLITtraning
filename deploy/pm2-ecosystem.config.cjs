@@ -5,7 +5,7 @@
 module.exports = {
   apps: [
     {
-      name: 'ccb-api',
+      name: 'sslit-api',
       cwd: require('path').join(__dirname, '..', 'backend'),
       script: 'server.js',
       instances: 1,

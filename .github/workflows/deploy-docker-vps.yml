@@ -20,7 +20,7 @@ jobs:
           script_stop: true
           script: |
             set -e
-            cd /var/www/creative-crumbs-boutique
+            cd /var/www/ssl-cloud-it-training
             git fetch origin main
             git checkout main
             git pull origin main

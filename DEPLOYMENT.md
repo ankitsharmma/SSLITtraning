@@ -76,8 +76,8 @@ Remove or update any old **A** records for `@` or `www` that still point to park
 DNS can take from a few minutes to 48 hours. Verify from your **local PC** (not only from the VPS):
 
 ```bash
-dig +short yourdomain.com A
-dig +short www.yourdomain.com A
+dig +short sslcloudservices.com A
+dig +short www.sslcloudservices.com A
 ```
 
 Both should return your VPS IP when propagation is complete.
@@ -109,8 +109,8 @@ sudo apt update && sudo apt upgrade -y
 Follow these steps **in order** on the VPS. Replace placeholders:
 
 - `YOUR_VPS_IP` — VPS IPv4  
-- `yourdomain.com` — your real domain  
-- `https://github.com/YOU/creative-crumbs-boutique.git` — your Git repository URL  
+- `sslcloudservices.com` — your real domain  
+- `https://github.com/YOU/ssl-cloud-it-training.git` — your Git repository URL  
 
 ### C.1 — Install system packages
 
@@ -142,8 +142,8 @@ sudo npm install -g pm2
 sudo mkdir -p /var/www
 sudo chown -R "$USER:$USER" /var/www
 cd /var/www
-git clone https://github.com/YOU/creative-crumbs-boutique.git creative-crumbs-boutique
-cd creative-crumbs-boutique
+git clone https://github.com/YOU/ssl-cloud-it-training.git ssl-cloud-it-training
+cd ssl-cloud-it-training
 ```
 
 If the repository is **private**, configure a [deploy key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys/deploy-keys) or HTTPS credentials on the server before `git clone`.
@@ -153,7 +153,7 @@ If the repository is **private**, configure a [deploy key](https://docs.github.c
 Same-origin API (Nginx proxies `/api` to Node) is the usual setup — leave `VITE_API_URL` empty.
 
 ```bash
-cd /var/www/creative-crumbs-boutique
+cd /var/www/ssl-cloud-it-training
 cp .env.example .env.production
 nano .env.production
 ```
@@ -161,7 +161,7 @@ nano .env.production
 Set at least (use your real domain, **no** trailing slash on `VITE_SITE_URL`):
 
 ```env
-VITE_SITE_URL=https://yourdomain.com
+VITE_SITE_URL=https://sslcloudservices.com
 # VITE_API_URL=     ← leave empty for same-origin /api
 ```
 
@@ -183,7 +183,7 @@ ls -la dist/index.html
 ### C.6 — Backend: install dependencies and configure `.env`
 
 ```bash
-cd /var/www/creative-crumbs-boutique/backend
+cd /var/www/ssl-cloud-it-training/backend
 npm ci
 cp .env.example .env
 nano .env
@@ -197,22 +197,22 @@ Set **at least** (adjust to your secrets and URLs):
 | `MONGODB_URI` | Atlas SRV string or `mongodb://127.0.0.1:27017/course_platform` |
 | `JWT_SECRET` | Long random string (unique in production) |
 | `JWT_EXPIRES_IN` | e.g. `7d` |
-| `FRONTEND_URL` | `https://yourdomain.com` (must match the URL users open in the browser; update after TLS if you started with `http`) |
-| `API_PUBLIC_URL` | `https://yourdomain.com` (no trailing slash; used for public file URLs) |
+| `FRONTEND_URL` | `https://sslcloudservices.com` (must match the URL users open in the browser; update after TLS if you started with `http`) |
+| `API_PUBLIC_URL` | `https://sslcloudservices.com` (no trailing slash; used for public file URLs) |
 
 Create upload directories:
 
 ```bash
 mkdir -p uploads/videos uploads/images uploads/pdfs
-cd /var/www/creative-crumbs-boutique
+cd /var/www/ssl-cloud-it-training
 ```
 
 ### C.7 — Start the API with PM2
 
-From the **repository root** (`/var/www/creative-crumbs-boutique`):
+From the **repository root** (`/var/www/ssl-cloud-it-training`):
 
 ```bash
-cd /var/www/creative-crumbs-boutique
+cd /var/www/ssl-cloud-it-training
 pm2 start deploy/pm2-ecosystem.config.cjs
 pm2 save
 pm2 startup
@@ -233,28 +233,28 @@ You should see JSON with `"status":"OK"`.
 Copy the sample site file and edit `server_name` and `root` if paths differ:
 
 ```bash
-sudo cp /var/www/creative-crumbs-boutique/deploy/nginx-creative-crumbs.conf /etc/nginx/sites-available/creative-crumbs
-sudo nano /etc/nginx/sites-available/creative-crumbs
+sudo cp /var/www/ssl-cloud-it-training/deploy/nginx-ssl-cloud-it-training.conf /etc/nginx/sites-available/ssl-cloud-it-training
+sudo nano /etc/nginx/sites-available/ssl-cloud-it-training
 ```
 
-- Set `server_name` to `yourdomain.com www.yourdomain.com`.  
-- Confirm `root` is `/var/www/creative-crumbs-boutique/dist`.  
-- Confirm `upstream ccb_backend` points to `127.0.0.1:5000` (default API port).
+- Set `server_name` to `sslcloudservices.com www.sslcloudservices.com`.  
+- Confirm `root` is `/var/www/ssl-cloud-it-training/dist`.  
+- Confirm `upstream sslit_backend` points to `127.0.0.1:5000` (default API port).
 
 Enable the site and reload Nginx:
 
 ```bash
-sudo ln -sf /etc/nginx/sites-available/creative-crumbs /etc/nginx/sites-enabled/creative-crumbs
+sudo ln -sf /etc/nginx/sites-available/ssl-cloud-it-training /etc/nginx/sites-enabled/ssl-cloud-it-training
 sudo nginx -t
 sudo systemctl reload nginx
 ```
 
 ### C.9 — Quick test over HTTP (before TLS)
 
-From your PC browser, open `http://yourdomain.com` (HTTP only until the next section). You should see the SPA; API calls go to `/api` on the same host.
+From your PC browser, open `http://sslcloudservices.com` (HTTP only until the next section). You should see the SPA; API calls go to `/api` on the same host.
 
 ```bash
-curl -s http://yourdomain.com/api/health
+curl -s http://sslcloudservices.com/api/health
 ```
 
 ---
@@ -264,7 +264,7 @@ curl -s http://yourdomain.com/api/health
 ### D.1 — Obtain TLS certificates
 
 ```bash
-sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
+sudo certbot --nginx -d sslcloudservices.com -d www.sslcloudservices.com
 ```
 
 Follow the prompts (email, agree to terms). Certbot will modify the Nginx server block for HTTPS.
@@ -292,13 +292,13 @@ If SSH runs on a custom port, allow that port instead of only `OpenSSH`.
 
 ## 6. Part E — After HTTPS: confirm backend URLs
 
-If you temporarily used `http://` in `backend/.env` for `FRONTEND_URL` or `API_PUBLIC_URL`, update them to **`https://yourdomain.com`**, then restart PM2:
+If you temporarily used `http://` in `backend/.env` for `FRONTEND_URL` or `API_PUBLIC_URL`, update them to **`https://sslcloudservices.com`**, then restart PM2:
 
 ```bash
-nano /var/www/creative-crumbs-boutique/backend/.env
-# fix FRONTEND_URL and API_PUBLIC_URL to https://yourdomain.com
-cd /var/www/creative-crumbs-boutique
-pm2 restart ccb-api
+nano /var/www/ssl-cloud-it-training/backend/.env
+# fix FRONTEND_URL and API_PUBLIC_URL to https://sslcloudservices.com
+cd /var/www/ssl-cloud-it-training
+pm2 restart sslit-api
 ```
 
 CORS allows the origin listed in `FRONTEND_URL`; a mismatch causes browser errors.
@@ -306,7 +306,7 @@ CORS allows the origin listed in `FRONTEND_URL`; a mismatch causes browser error
 Rebuild the frontend if you change `VITE_*` variables:
 
 ```bash
-cd /var/www/creative-crumbs-boutique
+cd /var/www/ssl-cloud-it-training
 nano .env.production
 npm ci && npm run build
 ```
@@ -334,7 +334,7 @@ docker compose version
 
 ### F.2 — Clone and prepare `backend/.env`
 
-Same as Path 1: create **`/var/www/creative-crumbs-boutique/backend/.env`** with `MONGODB_URI`, `JWT_SECRET`, `FRONTEND_URL`, `API_PUBLIC_URL`, etc. **Do not commit** secrets.
+Same as Path 1: create **`/var/www/ssl-cloud-it-training/backend/.env`** with `MONGODB_URI`, `JWT_SECRET`, `FRONTEND_URL`, `API_PUBLIC_URL`, etc. **Do not commit** secrets.
 
 Optional **repo root** `.env` for build args (empty = browser uses same-origin `/api`):
 
@@ -347,14 +347,14 @@ VITE_API_URL=
 From **repository root**:
 
 ```bash
-cd /var/www/creative-crumbs-boutique
+cd /var/www/ssl-cloud-it-training
 docker compose -f deploy/docker/docker-compose.yml --env-file backend/.env build
 docker compose -f deploy/docker/docker-compose.yml --env-file backend/.env up -d
 ```
 
 - The **web** container listens on **127.0.0.1:8080** on the host.  
 - Put **host Nginx** in front for TLS and proxy `location /` to `http://127.0.0.1:8080` (example in **F.3.1** below).  
-- Uploads persist in the **`ccb_uploads`** volume.
+- Uploads persist in the **`sslit_uploads`** volume.
 
 ### F.3.1 — Host Nginx in front of Docker (TLS on the VPS)
 
@@ -375,13 +375,13 @@ location / {
 Then run Certbot against that server name, e.g.:
 
 ```bash
-sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
+sudo certbot --nginx -d sslcloudservices.com -d www.sslcloudservices.com
 ```
 
 ### F.4 — Stop PM2 if you migrated from Path 1
 
 ```bash
-pm2 delete ccb-api 2>/dev/null || true
+pm2 delete sslit-api 2>/dev/null || true
 ```
 
 ---
@@ -402,7 +402,7 @@ Browser requests are built in [`src/lib/api.ts`](src/lib/api.ts) using `getApiBa
 For correct canonical URLs, Open Graph links, and `dist/sitemap.xml` generation, set in **`.env.production`** before `npm run build`:
 
 ```env
-VITE_SITE_URL=https://yourdomain.com
+VITE_SITE_URL=https://sslcloudservices.com
 ```
 
 Optional: `VITE_OG_IMAGE_URL`. After deploy, add the `Sitemap:` line in `public/robots.txt` and redeploy. Details: [`SEO-GUIDE.md`](SEO-GUIDE.md).
@@ -416,24 +416,24 @@ Each time you change code on your PC: **commit**, push to your Git remote (if yo
 ### Path 1 (PM2 + Nginx)
 
 ```bash
-cd /var/www/creative-crumbs-boutique
+cd /var/www/ssl-cloud-it-training
 git pull
 npm ci && npm run build
 cd backend && npm ci && cd ..
-pm2 restart ccb-api
+pm2 restart sslit-api
 pm2 save
 ```
 
 ### Path 2 (Docker)
 
 ```bash
-cd /var/www/creative-crumbs-boutique
+cd /var/www/ssl-cloud-it-training
 git pull
 docker compose -f deploy/docker/docker-compose.yml --env-file backend/.env build
 docker compose -f deploy/docker/docker-compose.yml --env-file backend/.env up -d
 ```
 
-**Warning:** Do not delete **`backend/uploads`** on the server (or Docker volume **`ccb_uploads`**) unless you intend to remove user-uploaded media.
+**Warning:** Do not delete **`backend/uploads`** on the server (or Docker volume **`sslit_uploads`**) unless you intend to remove user-uploaded media.
 
 ---
 
@@ -441,13 +441,13 @@ docker compose -f deploy/docker/docker-compose.yml --env-file backend/.env up -d
 
 | Check | Command or action |
 |-------|-------------------|
-| API health (public) | `curl -s https://yourdomain.com/api/health` |
-| Website | Open `https://yourdomain.com` in a browser |
+| API health (public) | `curl -s https://sslcloudservices.com/api/health` |
+| Website | Open `https://sslcloudservices.com` in a browser |
 | Nginx syntax | `sudo nginx -t` |
 
 | Problem | What to check |
 |---------|----------------|
-| **502** / API unreachable | `pm2 status`, `pm2 logs ccb-api`; or `docker compose ... ps` and logs |
+| **502** / API unreachable | `pm2 status`, `pm2 logs sslit-api`; or `docker compose ... ps` and logs |
 | **413** on upload | Nginx `client_max_body_size` (already set high in sample config) |
 | **CORS** errors | `FRONTEND_URL` must exactly match browser origin (scheme + host, no wrong port) |
 | **`git pull` fails** (private repo) | Deploy key or credentials on the VPS |
@@ -460,11 +460,11 @@ docker compose -f deploy/docker/docker-compose.yml --env-file backend/.env up -d
 
 | Path | Command / location |
 |------|---------------------|
-| PM2 | `pm2 logs ccb-api` |
-| Nginx | `/var/log/nginx/ccb_access.log`, `ccb_error.log` (per sample config) |
+| PM2 | `pm2 logs sslit-api` |
+| Nginx | `/var/log/nginx/sslit_access.log`, `sslit_error.log` (per sample config) |
 | Docker | `docker compose -f deploy/docker/docker-compose.yml logs -f` |
 
-**Uptime checks:** `GET https://yourdomain.com/api/health`.
+**Uptime checks:** `GET https://sslcloudservices.com/api/health`.
 
 ---
 
@@ -474,7 +474,7 @@ docker compose -f deploy/docker/docker-compose.yml --env-file backend/.env up -d
 |------|------|
 | **Git** | Optional but convenient: `git pull` on the VPS for manual updates |
 | **Nginx** | TLS termination, static SPA, reverse proxy to Node |
-| **PM2** | Keeps `ccb-api` running and restarts on failure (Path 1) |
+| **PM2** | Keeps `sslit-api` running and restarts on failure (Path 1) |
 | **Docker** | Reproducible API + web containers (Path 2) |
 | **Certbot** | Free Let’s Encrypt certificates |
 

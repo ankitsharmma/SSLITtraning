@@ -63,7 +63,7 @@ This project is built with:
 ## How can I deploy this project?
 
 **Self-hosted VPS (Hostinger, Ubuntu, Nginx, PM2, HTTPS)**  
-Follow the step-by-step guide: **[DEPLOYMENT.md](./DEPLOYMENT.md)**. It includes `deploy/nginx-creative-crumbs.conf` and `deploy/pm2-ecosystem.config.cjs`.
+Follow the step-by-step guide: **[DEPLOYMENT.md](./DEPLOYMENT.md)**. It includes `deploy/nginx-ssl-cloud-it-training.conf` and `deploy/pm2-ecosystem.config.cjs`.
 
 **Lovable hosting**  
 Open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click Share → Publish.

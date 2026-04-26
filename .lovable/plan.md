@@ -1,72 +1,53 @@
 
-## Creative Crumbs — Luxury Cookie eCommerce Website
+## SSL Cloud IT Training — Course Platform Website
 
 ### 🎨 Design System
-- **Color Palette**: Warm cream `#f6f1eb` (background), deep espresso `#5C4033` (primary), warm mocha `#7A5544` (secondary), gold caramel `#c89b6d` (accent)
-- **Typography**: Cormorant Garamond (serif) for headings/logo, Inter (sans-serif) for body text
-- **Style**: Boutique Amsterdam bakery — minimal, airy, warm, and premium
+- **Color Palette**: Clean cloud white `#ffffff` (background), deep navy `#0b1f3a` (primary), slate `#334155` (secondary), accent sky `#38bdf8` (accent)
+- **Typography**: Inter (sans-serif) for body + headings (clean, modern, readable)
+- **Style**: Professional training institute — modern, trustworthy, and performance-focused UI
 
 ---
 
 ### 📄 Pages & Features
 
 **1. Home Page**
-- Full-screen hero with bakery lifestyle imagery, animated headline, and CTA button
-- "Our Philosophy" brand story section with warm editorial layout
-- Featured products grid (3 bestsellers) with hover effects
-- Testimonials carousel with star ratings
-- Newsletter signup with a soft gradient section
+- Hero with training value proposition + primary CTA (Browse Courses / Enroll Now)
+- Highlights: Certifications, Corporate Training, Placement support (if applicable)
+- Featured courses grid + categories
+- Testimonials + outcomes section
+- Newsletter/signup section
 
-**2. Shop Page**
-- Product grid (12 products across 3 categories: Signature Cookies, Gift Boxes, Limited Edition)
-- Sidebar/top filter bar — filter by category, dietary (vegan, gluten-free), and price range
-- Sort dropdown (Bestselling, Price Low–High, Newest)
-- Clean product cards with hover zoom, quick "Add to Cart" button, and badge labels (New, Bestseller)
+**2. Courses Page**
+- Course grid with filters (category, level, duration, price)
+- Sort (popular, newest, price)
+- Clean course cards with enroll CTA
 
-**3. Product Detail Page**
-- Large product image gallery with thumbnail slider
-- Product name, description, flavor notes, ingredients accordion
-- Quantity selector with + / – buttons
-- "Add to Cart" with animated cart counter update
-- "You may also like" related products section
+**3. Course Detail Page**
+- Syllabus/chapters, prerequisites, outcomes, instructor info
+- Enroll flow + related courses
 
-**4. Cart Page**
-- Line items with product image, name, quantity editor, and subtotal
-- Coupon code field with validation feedback
-- Order summary panel with subtotal, discount, shipping estimate, and total
-- Sticky "Proceed to Checkout" CTA
+**4. Enrollment / Checkout**
+- Coupon code support
+- Order summary + payment step
 
-**5. Checkout Page**
-- Billing & shipping form with clean field layout
-- Shipping method selector (Standard, Express, Free)
-- Payment method tabs (Credit Card, PayPal, iDEAL — Netherlands-appropriate)
-- Order summary sidebar
-- Confirmation screen with branded thank-you message
+**5. Confirmation**
+- Enrollment confirmation + next steps (dashboard / join links)
 
 **6. About Page**
-- Brand story with editorial images and pull quotes
-- Founder section with warm portrait-style layout
-- Values/philosophy pillars (Handcrafted, Sustainable, Local Ingredients)
+- Institute story, mission, trainers, and credibility
 
 **7. Contact Page**
-- Clean contact form (name, email, message, inquiry type)
-- Studio/bakery address, hours, and embedded Google Maps placeholder
-- Social media links
+- Contact form + office address + support email/phone
 
 ---
 
 ### 🧩 Global Components
-- **Sticky Navbar** with logo, nav links, and live cart counter badge
-- **Smooth scroll animations** (fade-in on scroll using Intersection Observer)
-- **Premium card styles** with soft shadows, rounded corners, and hover lift effects
-- **Mobile-responsive** layout with hamburger menu and stacked cart/checkout views
-- **Toast notifications** for add-to-cart and coupon feedback
+- **Sticky Navbar** with logo + nav links (Home, Courses, About, Contact, Dashboard)
+- **Mobile-responsive** layout with clean cards and subtle motion
+- **Toast notifications** for enroll/payment actions
 
 ---
 
 ### ⚙️ Technical Approach
-- **Frontend-only** with React state management for cart (no backend needed for the UI demo)
-- Cart state managed globally via React Context
-- Placeholder Unsplash imagery styled for a luxury bakery aesthetic
-- All animations via Tailwind CSS transitions + custom keyframes
-- Google Fonts loaded via CSS import for Cormorant Garamond + Inter
+- Full stack (React + Node/Express + MongoDB), deploy behind Nginx
+- Same-origin `/api` + `/uploads` proxy in production

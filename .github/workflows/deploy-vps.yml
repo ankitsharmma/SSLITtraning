@@ -26,12 +26,12 @@ jobs:
           script_stop: true
           script: |
             set -e
-            cd /var/www/creative-crumbs-boutique
+            cd /var/www/ssl-cloud-it-training
             git fetch origin main
             git checkout main
             git pull origin main
             npm ci
             npm run build
             cd backend && npm ci && cd ..
-            pm2 restart ccb-api || pm2 start deploy/pm2-ecosystem.config.cjs
+            pm2 restart sslit-api || pm2 start deploy/pm2-ecosystem.config.cjs
             pm2 save

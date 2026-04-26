@@ -5,39 +5,39 @@
 # Create backend/.env on the server first (see DEPLOYMENT.md). FRONTEND_URL / API_PUBLIC_URL = your public https URL.
 
 services:
-  ccb-api:
+  sslit-api:
     build:
       context: ../..
       dockerfile: deploy/docker/Dockerfile.backend
-    container_name: ccb-api
+    container_name: sslit-api
     restart: unless-stopped
     env_file:
       - ../../backend/.env
     volumes:
-      - ccb_uploads:/app/uploads
+      - sslit_uploads:/app/uploads
     expose:
       - "5000"
     networks:
-      - ccb-net
+      - sslit-net
 
-  ccb-web:
+  sslit-web:
     build:
       context: ../..
       dockerfile: deploy/docker/Dockerfile.nginx
       args:
         VITE_API_URL: ${VITE_API_URL:-}
-    container_name: ccb-web
+    container_name: sslit-web
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:80"
     depends_on:
-      - ccb-api
+      - sslit-api
     networks:
-      - ccb-net
+      - sslit-net
 
 volumes:
-  ccb_uploads:
+  sslit_uploads:
 
 networks:
-  ccb-net:
+  sslit-net:
     driver: bridge
